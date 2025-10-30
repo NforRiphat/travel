@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bus Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      display: flex;
+      height: 100vh;
+      background: #f7f9fc;
+      color: #2c3e50;
+    }
+
+    .sidebar {
+      width: 240px;
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .sidebar h2 {
+      font-size: 24px;
+      color: #f39c12;
+      text-align: center;
+    }
+
+    .nav-link {
+      display: block;
+      color: #ecf0f1;
+      text-decoration: none;
+      margin: 10px 0;
+      padding: 10px 15px;
+      border-radius: 8px;
+      background-color: #34495e;
+      transition: background 0.3s;
+    }
+
+    .nav-link:hover {
+      background: #3d566e;
+    }
+
+    .main {
+      flex: 1;
+      padding: 30px;
+      overflow-y: auto;
+    }
+
+    .dashboard-widgets {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .widget {
+      flex: 1;
+      min-width: 200px;
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .widget h4 {
+      margin-bottom: 10px;
+      color: #2c3e50;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .card h3 {
+      margin-bottom: 20px;
+      color: #34495e;
+    }
+
+    .card form input,
+    .card form select,
+    .card form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .card form button {
+      padding: 10px 20px;
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .card form button:hover {
+      background-color: #219150;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table th, table td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+    }
+
+    table th {
+      background-color: #ecf0f1;
+    }
+
+    .actions button {
+      margin: 0 5px;
+      padding: 5px 12px;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+    }
+
+    .edit-btn { background: #2980b9; }
+    .delete-btn { background: #c0392b; }
+    .notify-btn { background: #8e44ad; }
+
+    .card { display: none; }
+    .card.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <h2>Welcome Ahmed</h2>
+    <a href="#dashboard" class="nav-link" onclick="showSection('dashboard')">Dashboard</a>
+    <a href="#add-bus" class="nav-link" onclick="showSection('add-bus')">Add Bus</a>
+    <a href="#bus-list" class="nav-link" onclick="showSection('bus-list')">Bus List</a>
+    <a href="#notifications" class="nav-link" onclick="showSection('notifications')">Send Notifications</a>
+    <a href="#settings" class="nav-link" onclick="showSection('settings')">Settings</a>
+    <a href="collect-book.html" class="nav-link" onclick="showSection('')">Booked</a>
+  </div>
+
+  <div class="main">
+    <div id="dashboard" class="card active">
+      <h3>Welcome to the Admin Dashboard</h3>
+      <div class="dashboard-widgets">
+        <div class="widget">
+          <h4>Total Buses</h4>
+          <p id="totalBuses">0</p>
+        </div>
+        <div class="widget">
+          <h4>Available Routes</h4>
+          <p id="totalRoutes">0</p>
+        </div>
+        <div class="widget">
+          <h4>Recent Notifications</h4>
+          <p>2 Sent</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="add-bus">
+      <h3>Add / Edit Bus</h3>
+      <form id="busForm">
+        <input type="hidden" id="editIndex" value="-1">
+        <input type="text" id="busName" placeholder="Bus Name" required>
+        <select id="busType">
+          <option value="AC">AC</option>
+          <option value="Non-AC">Non-AC</option>
+          <option value="Sleeper">Sleeper</option>
+        </select>
+        <input type="number" id="seats" placeholder="Number of Seats" required>
+        <label><input type="checkbox" id="wifi"> WiFi</label>
+        <label><input type="checkbox" id="ac"> AC</label>
+        <input type="text" id="route" placeholder="Route (From - To)" required>
+        <input type="number" id="fare" placeholder="Fare" required>
+        <input type="time" id="departure" placeholder="Departure Time" required>
+        <input type="time" id="arrival" placeholder="Arrival Time" required>
+        <input type="file" id="image" accept="image/*">
+        <button type="submit">Save Bus</button>
+      </form>
+    </div>
+
+    <div class="card" id="bus-list">
+      <h3>Bus List</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Seats</th>
+            <th>Features</th>
+            <th>Route</th>
+            <th>Fare</th>
+            <th>Time</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="busTable"></tbody>
+      </table>
+    </div>
+
+    <div class="card" id="notifications">
+      <h3>Send Notification / Reminder</h3>
+      <form id="notifyForm">
+        <input type="text" id="notifyTitle" placeholder="Notification Title" required>
+        <textarea id="notifyMessage" rows="4" placeholder="Write your message here..." required></textarea>
+        <button type="submit">Send Notification</button>
+      </form>
+    </div>
+
+    <div class="card" id="settings">
+      <h3>Settings</h3>
+      <p>Settings panel (to be implemented)</p>
+    </div>
+  </div>
+
+  <script>
+    let buses = [];
+    const busForm = document.getElementById("busForm");
+    const busTable = document.getElementById("busTable");
+    const notifyForm = document.getElementById("notifyForm");
+
+    function showSection(id) {
+      document.querySelectorAll(".card").forEach(c => c.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    busForm.onsubmit = function(e) {
+      e.preventDefault();
+      const bus = {
+        name: busForm.busName.value,
+        type: busForm.busType.value,
+        seats: busForm.seats.value,
+        wifi: busForm.wifi.checked,
+        ac: busForm.ac.checked,
+        route: busForm.route.value,
+        fare: busForm.fare.value,
+        departure: busForm.departure.value,
+        arrival: busForm.arrival.value,
+        image: ""
+      };
+
+      const imgFile = document.getElementById("image").files[0];
+      const editIndex = document.getElementById("editIndex").value;
+
+      if (imgFile) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          bus.image = e.target.result;
+          updateBuses(bus, editIndex);
+        };
+        reader.readAsDataURL(imgFile);
+      } else {
+        updateBuses(bus, editIndex);
+      }
+    };
+
+    function updateBuses(bus, index) {
+      if (index == -1) {
+        buses.push(bus);
+      } else {
+        buses[index] = bus;
+        document.getElementById("editIndex").value = -1;
+      }
+      busForm.reset();
+      renderTable();
+    }
+
+    function renderTable() {
+      busTable.innerHTML = "";
+      buses.forEach((bus, i) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td><img src="${bus.image}" width="60"></td>
+          <td>${bus.name}</td>
+          <td>${bus.type}</td>
+          <td>${bus.seats}</td>
+          <td>${bus.wifi ? 'WiFi' : ''} ${bus.ac ? 'AC' : ''}</td>
+          <td>${bus.route}</td>
+          <td>$${bus.fare}</td>
+          <td>${bus.departure} - ${bus.arrival}</td>
+          <td class="actions">
+            <button class="edit-btn" onclick="editBus(${i})">Edit</button>
+            <button class="delete-btn" onclick="deleteBus(${i})">Delete</button>
+          </td>
+        `;
+        busTable.appendChild(row);
+      });
+
+      document.getElementById("totalBuses").textContent = buses.length;
+      document.getElementById("totalRoutes").textContent = [...new Set(buses.map(b => b.route))].length;
+    }
+
+    function editBus(index) {
+      const bus = buses[index];
+      busForm.busName.value = bus.name;
+      busForm.busType.value = bus.type;
+      busForm.seats.value = bus.seats;
+      busForm.wifi.checked = bus.wifi;
+      busForm.ac.checked = bus.ac;
+      busForm.route.value = bus.route;
+      busForm.fare.value = bus.fare;
+      busForm.departure.value = bus.departure;
+      busForm.arrival.value = bus.arrival;
+      document.getElementById("editIndex").value = index;
+      showSection('add-bus');
+    }
+
+    function deleteBus(index) {
+      if (confirm("Are you sure you want to delete this bus?")) {
+        buses.splice(index, 1);
+        renderTable();
+      }
+    }
+
+    notifyForm.onsubmit = function(e) {
+      e.preventDefault();
+      const title = document.getElementById("notifyTitle").value;
+      const message = document.getElementById("notifyMessage").value;
+      alert(`Notification Sent!\n\nTitle: ${title}\nMessage: ${message}`);
+      notifyForm.reset();
+    };
+  </script>
+</body>
+</html>

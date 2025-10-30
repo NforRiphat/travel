@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQs - AMOUR MEZAM Bus Booking System</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #3498db;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--light-color);
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .tagline {
+            font-style: italic;
+            color: var(--light-color);
+            opacity: 0.8;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        h1::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin: 0.5rem auto;
+        }
+
+        .search-container {
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        #faq-search {
+            width: 100%;
+            max-width: 500px;
+            padding: 0.8rem 1.2rem;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        #faq-search:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .faq-category {
+            margin-bottom: 2rem;
+        }
+
+        .category-title {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .category-title:hover {
+            background-color: var(--dark-color);
+        }
+
+        .category-title::after {
+            content: '+';
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .category-title.active::after {
+            content: '-';
+        }
+
+        .faq-item {
+            background-color: white;
+            border-radius: 5px;
+            margin-bottom: 0.8rem;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1rem 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .faq-question:hover {
+            background-color: #f9f9f9;
+        }
+
+        .faq-question::after {
+            content: '▸';
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .faq-question.active::after {
+            content: '▾';
+            color: var(--secondary-color);
+        }
+
+        .faq-answer {
+            padding: 0 1.2rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .faq-answer.show {
+            padding: 0 1.2rem 1rem;
+            max-height: 500px;
+        }
+
+        .contact-section {
+            background-color: white;
+            border-radius: 5px;
+            padding: 2rem;
+            margin-top: 3rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+
+        .contact-btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">AMOUR <span>MEZAM</span></div>
+        <div class="tagline">Your Journey, Our Priority</div>
+    </header>
+
+    <div class="container">
+        <h1>Frequently Asked Questions</h1>
+        
+        <div class="search-container">
+            <input type="text" id="faq-search" placeholder="Search FAQs...">
+        </div>
+
+        <div class="faq-category">
+            <div class="category-title">Booking Questions</div>
+            <div class="faq-content">
+                <div class="faq-item">
+                    <div class="faq-question">How do I book a bus ticket with AMOUR MEZAM?</div>
+                    <div class="faq-answer">
+                        <p>You can book tickets through our website, mobile app, or at any of our authorized ticket offices. Simply select your departure and arrival cities, choose your travel date, select a bus, pick your seats, and complete the payment process.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">What payment methods do you accept?</div>
+                    <div class="faq-answer">
+                        <p>We accept various payment methods including credit/debit cards (Visa, MasterCard), mobile money (MTN Mobile Money, Orange Money), and cash payments at our ticket offices.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Can I book a ticket for someone else?</div>
+                    <div class="faq-answer">
+                        <p>Yes, you can book tickets for others. During the booking process, you'll be asked to enter passenger details where you can provide the information of the person traveling.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Is there a booking fee?</div>
+                    <div class="faq-answer">
+                        <p>Online bookings may include a small convenience fee. Tickets purchased at our offices do not have additional booking fees.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-category">
+            <div class="category-title">Cancellation & Refunds</div>
+            <div class="faq-content">
+                <div class="faq-item">
+                    <div class="faq-question">What is your cancellation policy?</div>
+                    <div class="faq-answer">
+                        <p>Tickets can be cancelled up to 4 hours before departure for a full refund. Cancellations made within 4 hours of departure will incur a 20% cancellation fee. No refunds are given for no-shows.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">How long does it take to process a refund?</div>
+                    <div class="faq-answer">
+                        <p>Refunds for online payments are processed within 5-7 business days. For cash payments, refunds are issued immediately at our ticket offices.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Can I change my travel date after booking?</div>
+                    <div class="faq-answer">
+                        <p>Yes, you can change your travel date up to 12 hours before departure, subject to seat availability. A small change fee may apply.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-category">
+            <div class="category-title">Travel Information</div>
+            <div class="faq-content">
+                <div class="faq-item">
+                    <div class="faq-question">What should I bring on travel day?</div>
+                    <div class="faq-answer">
+                        <p>Please bring your ticket (printed or electronic), valid photo ID, and arrive at least 30 minutes before departure. We recommend carrying only essential luggage as space is limited.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Do your buses have WiFi and charging ports?</div>
+                    <div class="faq-answer">
+                        <p>Most of our premium buses are equipped with WiFi and charging ports. However, availability may vary by route and vehicle. Check the amenities when booking your ticket.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Are there rest stops during long journeys?</div>
+                    <div class="faq-answer">
+                        <p>Yes, for journeys longer than 4 hours, we schedule rest stops at safe locations where passengers can use restrooms and purchase refreshments.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">What is your luggage policy?</div>
+                    <div class="faq-answer">
+                        <p>Each passenger is allowed one carry-on bag (max 7kg) and one checked bag (max 20kg). Additional luggage may be subject to fees based on availability.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-category">
+            <div class="category-title">Special Needs</div>
+            <div class="faq-content">
+                <div class="faq-item">
+                    <div class="faq-question">Do you accommodate passengers with disabilities?</div>
+                    <div class="faq-answer">
+                        <p>Yes, we have buses equipped to accommodate passengers with disabilities. Please inform us at least 24 hours before travel so we can make necessary arrangements.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Are children allowed on your buses?</div>
+                    <div class="faq-answer">
+                        <p>Children of all ages are welcome. Children under 5 travel free when seated on a parent's lap (one child per adult). Reduced fares apply for children aged 5-12.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Can I travel with pets?</div>
+                    <div class="faq-answer">
+                        <p>Only service animals are permitted on our buses. Please notify us in advance if you'll be traveling with a service animal.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-section">
+            <h2>Still have questions?</h2>
+            <p>Our customer service team is available 24/7 to assist you with any inquiries.</p>
+            <a href="contact.html" class="contact-btn">Contact Us</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 AMOUR MEZAM Bus Booking System. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle FAQ answers
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const answer = question.nextElementSibling;
+                    question.classList.toggle('active');
+                    answer.classList.toggle('show');
+                    
+                    // Close other open answers in the same category
+                    const parentCategory = question.closest('.faq-content');
+                    parentCategory.querySelectorAll('.faq-question').forEach(q => {
+                        if (q !== question && q.classList.contains('active')) {
+                            q.classList.remove('active');
+                            q.nextElementSibling.classList.remove('show');
+                        }
+                    });
+                });
+            });
+
+            // Toggle FAQ categories
+            const categoryTitles = document.querySelectorAll('.category-title');
+            categoryTitles.forEach(title => {
+                title.addEventListener('click', () => {
+                    const content = title.nextElementSibling;
+                    title.classList.toggle('active');
+                    
+                    // Toggle visibility of all FAQ items in this category
+                    content.querySelectorAll('.faq-item').forEach(item => {
+                        item.style.display = title.classList.contains('active') ? 'block' : 'none';
+                    });
+                    
+                    // Close all answers when collapsing category
+                    if (!title.classList.contains('active')) {
+                        content.querySelectorAll('.faq-question').forEach(q => {
+                            q.classList.remove('active');
+                            q.nextElementSibling.classList.remove('show');
+                        });
+                    }
+                });
+            });
+
+            // Initialize - show all categories but hide their contents
+            categoryTitles.forEach(title => {
+                title.classList.add('active');
+                const content = title.nextElementSibling;
+                content.querySelectorAll('.faq-item').forEach(item => {
+                    item.style.display = 'block';
+                });
+            });
+
+            // FAQ search functionality
+            const faqSearch = document.getElementById('faq-search');
+            faqSearch.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                if (searchTerm.length < 2) {
+                    // Show all if search term is too short
+                    document.querySelectorAll('.faq-item').forEach(item => {
+                        item.style.display = 'block';
+                        item.querySelector('.faq-question').classList.remove('active');
+                        item.querySelector('.faq-answer').classList.remove('show');
+                    });
+                    document.querySelectorAll('.category-title').forEach(title => {
+                        title.classList.add('active');
+                    });
+                    return;
+                }
+                
+                let hasResults = false;
+                
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    const question = item.querySelector('.faq-question').textContent.toLowerCase();
+                    const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                    
+                    if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                        item.style.display = 'block';
+                        // Expand the answer if it matches
+                        if (answer.includes(searchTerm)) {
+                            item.querySelector('.faq-question').classList.add('active');
+                            item.querySelector('.faq-answer').classList.add('show');
+                        }
+                        // Ensure parent category is expanded
+                        item.closest('.faq-category').querySelector('.category-title').classList.add('active');
+                        hasResults = true;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+                
+                // Hide categories with no results
+                document.querySelectorAll('.faq-category').forEach(category => {
+                    const hasVisibleItems = category.querySelector('.faq-item[style="display: block;"]');
+                    if (!hasVisibleItems) {
+                        category.querySelector('.category-title').classList.remove('active');
+                    }
+                });
+                
+                // Show message if no results
+                if (!hasResults) {
+                    // You could add a "no results" message here if desired
+                }
+            });
+        });
+    </script>
+</body>
+</html>

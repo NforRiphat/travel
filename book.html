@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Bus - AMOUR MEZAM</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #3498db;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --success-color: #27ae60;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--light-color);
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .tagline {
+            font-style: italic;
+            color: var(--light-color);
+            opacity: 0.8;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .booking-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .booking-form {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .booking-summary {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            align-self: flex-start;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        h1::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin: 0.5rem auto;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--accent-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--dark-color);
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .summary-label {
+            font-weight: 600;
+        }
+
+        .summary-value {
+            text-align: right;
+        }
+
+        .total {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-top: 1rem;
+        }
+
+        .confirmation {
+            display: none;
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .confirmation-icon {
+            font-size: 4rem;
+            color: var(--success-color);
+            margin-bottom: 1rem;
+        }
+
+        .confirmation h2 {
+            color: var(--success-color);
+            margin-bottom: 1rem;
+        }
+
+        .confirmation p {
+            margin-bottom: 1.5rem;
+        }
+
+        .ticket {
+            background-color: white;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .ticket-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .ticket-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .ticket-logo span {
+            color: var(--secondary-color);
+        }
+
+        .ticket-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .ticket-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .ticket-info-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .ticket-label {
+            font-weight: 600;
+            color: var(--dark-color);
+            display: block;
+        }
+
+        .ticket-value {
+            color: var(--text-color);
+        }
+
+        .ticket-qr {
+            text-align: center;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+        }
+
+        .ticket-footer {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #777;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .booking-container {
+                flex-direction: column;
+            }
+            
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">AMOUR <span>MEZAM</span></div>
+        <div class="tagline">Your Journey, Our Priority</div>
+    </header>
+
+    <div class="container">
+        <h1>Book Your Bus Ticket</h1>
+        
+        <div class="booking-container">
+            <form id="bookingForm" class="booking-form">
+                <h2>Passenger Details</h2>
+                
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="idNumber">ID/Passport Number</label>
+                    <input type="text" id="idNumber" required>
+                </div>
+                
+                <h2>Journey Details</h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="departure">Departure City</label>
+                        <select id="departure" required>
+                            <option value="">Select departure</option>
+                            <option value="Bamenda">Bamenda</option>
+                            <option value="Yaounde">Yaoundé</option>
+                            <option value="Douala">Douala</option>
+                            <option value="Buea">Buea</option>
+                            <option value="Bafoussam">Bafoussam</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="destination">Destination City</label>
+                        <select id="destination" required>
+                            <option value="">Select destination</option>
+                            <option value="Bamenda">Bamenda</option>
+                            <option value="Yaounde">Yaoundé</option>
+                            <option value="Douala">Douala</option>
+                            <option value="Buea">Buea</option>
+                            <option value="Bafoussam">Bafoussam</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="travelDate">Travel Date</label>
+                        <input type="date" id="travelDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="returnDate">Return Date (Optional)</label>
+                        <input type="date" id="returnDate">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="busType">Bus Type</label>
+                        <select id="busType" required>
+                            <option value="">Select bus type</option>
+                            <option value="Standard">Standard (5,000 XAF)</option>
+                            <option value="Premium">Premium (7,500 XAF)</option>
+                            <option value="VIP">VIP (10,000 XAF)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="passengers">Number of Passengers</label>
+                        <select id="passengers" required>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="specialRequests">Special Requests</label>
+                    <input type="text" id="specialRequests" placeholder="Any special requirements?">
+                </div>
+                
+                <button type="submit" class="btn">Book Now</button>
+            </form>
+            
+            <div class="booking-summary">
+                <h2>Your Booking Summary</h2>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Route:</span>
+                    <span class="summary-value" id="summaryRoute">Not selected</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Travel Date:</span>
+                    <span class="summary-value" id="summaryDate">Not selected</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Return Date:</span>
+                    <span class="summary-value" id="summaryReturnDate">Not selected</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Bus Type:</span>
+                    <span class="summary-value" id="summaryBusType">Not selected</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Passengers:</span>
+                    <span class="summary-value" id="summaryPassengers">1</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Price per seat:</span>
+                    <span class="summary-value" id="summaryPrice">0 XAF</span>
+                </div>
+                
+                <div class="summary-item total">
+                    <span class="summary-label">Total:</span>
+                    <span class="summary-value" id="summaryTotal">0 XAF</span>
+                </div>
+            </div>
+        </div>
+        
+        <div id="confirmation" class="confirmation">
+            <div class="confirmation-icon">✓</div>
+            <h2>Booking Confirmed!</h2>
+            <p>Your bus ticket has been successfully booked. A confirmation has been sent to your email.</p>
+            <p>Your booking reference is: <strong id="bookingRef"></strong></p>
+            
+            <button id="downloadTicket" class="btn">Download Ticket as PDF</button>
+            <button id="viewTicket" class="btn btn-secondary">View Ticket</button>
+        </div>
+        
+        <div id="ticket" class="ticket">
+            <div class="ticket-header">
+                <div class="ticket-logo">AMOUR <span>MEZAM</span></div>
+                <div>E-Ticket</div>
+            </div>
+            
+            <div class="ticket-title">BUS TICKET</div>
+            
+            <div class="ticket-info">
+                <div class="ticket-info-item">
+                    <span class="ticket-label">Passenger Name:</span>
+                    <span class="ticket-value" id="ticketName"></span>
+                </div>
+                <div class="ticket-info-item">
+                    <span class="ticket-label">Booking Reference:</span>
+                    <span class="ticket-value" id="ticketRef"></span>
+                </div>
+                <div class="ticket-info-item">
+                    <span class="ticket-label">Departure:</span>
+                    <span class="ticket-value" id="ticketDeparture"></span>
+                </div>
+                <div class="ticket-info-item">
+                    <span class="ticket-label">Destination:</span>
+                    <span class="ticket-value" id="ticketDestination"></span>
+                </div>
+                <div class="ticket-info-item">
+                    <span class="ticket-label">Travel Date:</span>
+                    <span class="ticket-value" id="ticketDate"></span>
+                </div>
+                <div class="ticket-info-item">
+                    <span class="ticket-label">Departure Time:</span>
+                    <span class="ticket-value">06:00 AM</span>
+                </div>
+                <div class="ticket-info-item">
+                    <span class="ticket-label">Bus Type:</span>
+                    <span class="ticket-value" id="ticketBusType"></span>
+                </div>
+                <div class="ticket-info-item">
+                    <span class="ticket-label">Seats:</span>
+                    <span class="ticket-value" id="ticketSeats">2 (A3, A4)</span>
+                </div>
+            </div>
+            
+            <div class="ticket-qr">
+                <!-- QR code placeholder -->
+                <div style="width: 150px; height: 150px; margin: 0 auto; background-color: #eee; display: flex; align-items: center; justify-content: center;">
+                    QR Code
+                </div>
+            </div>
+            
+            <div class="ticket-footer">
+                <p>Please present this ticket at boarding</p>
+                <p>For inquiries, contact: +237 6XX XXX XXX | info@amourmezam.com</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize jsPDF
+        const { jsPDF } = window.jspdf;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update summary in real-time
+            const formInputs = document.querySelectorAll('#bookingForm input, #bookingForm select');
+            formInputs.forEach(input => {
+                input.addEventListener('change', updateSummary);
+            });
+            
+            // Generate random booking reference
+            function generateBookingRef() {
+                const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+                let result = 'AM';
+                for (let i = 0; i < 6; i++) {
+                    result += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                return result;
+            }
+            
+            // Calculate price based on bus type
+            function getPrice(busType) {
+                switch(busType) {
+                    case 'Standard': return 5000;
+                    case 'Premium': return 7500;
+                    case 'VIP': return 10000;
+                    default: return 0;
+                }
+            }
+            
+            // Update booking summary
+            function updateSummary() {
+                const departure = document.getElementById('departure').value;
+                const destination = document.getElementById('destination').value;
+                const travelDate = document.getElementById('travelDate').value;
+                const returnDate = document.getElementById('returnDate').value;
+                const busType = document.getElementById('busType').value;
+                const passengers = document.getElementById('passengers').value;
+                
+                // Update route
+                if (departure && destination) {
+                    document.getElementById('summaryRoute').textContent = `${departure} to ${destination}`;
+                }
+                
+                // Update dates
+                if (travelDate) {
+                    const formattedDate = new Date(travelDate).toLocaleDateString('en-US', { 
+                        weekday: 'short', 
+                        year: 'numeric', 
+                        month: 'short', 
+                        day: 'numeric' 
+                    });
+                    document.getElementById('summaryDate').textContent = formattedDate;
+                }
+                
+                if (returnDate) {
+                    const formattedReturnDate = new Date(returnDate).toLocaleDateString('en-US', { 
+                        weekday: 'short', 
+                        year: 'numeric', 
+                        month: 'short', 
+                        day: 'numeric' 
+                    });
+                    document.getElementById('summaryReturnDate').textContent = formattedReturnDate;
+                } else {
+                    document.getElementById('summaryReturnDate').textContent = 'Not selected';
+                }
+                
+                // Update bus type and price
+                if (busType) {
+                    const price = getPrice(busType);
+                    document.getElementById('summaryBusType').textContent = busType;
+                    document.getElementById('summaryPrice').textContent = `${price.toLocaleString()} XAF`;
+                    
+                    // Calculate total
+                    const total = price * parseInt(passengers);
+                    document.getElementById('summaryTotal').textContent = `${total.toLocaleString()} XAF`;
+                }
+                
+                // Update passengers
+                document.getElementById('summaryPassengers').textContent = passengers;
+            }
+            
+            // Handle form submission
+            document.getElementById('bookingForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const booking = {
+                    fullName: document.getElementById('fullName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    idNumber: document.getElementById('idNumber').value,
+                    departure: document.getElementById('departure').value,
+                    destination: document.getElementById('destination').value,
+                    travelDate: document.getElementById('travelDate').value,
+                    returnDate: document.getElementById('returnDate').value,
+                    busType: document.getElementById('busType').value,
+                    passengers: document.getElementById('passengers').value,
+                    specialRequests: document.getElementById('specialRequests').value,
+                    bookingRef: generateBookingRef(),
+                    bookingDate: new Date().toISOString(),
+                    price: getPrice(document.getElementById('busType').value) * parseInt(document.getElementById('passengers').value)
+                };
+                
+                // Save to local storage
+                saveBooking(booking);
+                
+                // Show confirmation
+                showConfirmation(booking);
+            });
+            
+            // Save booking to local storage
+            function saveBooking(booking) {
+                let bookings = JSON.parse(localStorage.getItem('amourMezamBookings')) || [];
+                bookings.push(booking);
+                localStorage.setItem('amourMezamBookings', JSON.stringify(bookings));
+            }
+            
+            // Show confirmation
+            function showConfirmation(booking) {
+                // Hide form and show confirmation
+                document.getElementById('bookingForm').classList.add('hidden');
+                document.querySelector('.booking-summary').classList.add('hidden');
+                document.getElementById('confirmation').style.display = 'block';
+                
+                // Set booking reference
+                document.getElementById('bookingRef').textContent = booking.bookingRef;
+                
+                // Set ticket details
+                document.getElementById('ticketName').textContent = booking.fullName;
+                document.getElementById('ticketRef').textContent = booking.bookingRef;
+                document.getElementById('ticketDeparture').textContent = booking.departure;
+                document.getElementById('ticketDestination').textContent = booking.destination;
+                document.getElementById('ticketDate').textContent = new Date(booking.travelDate).toLocaleDateString('en-US', { 
+                    weekday: 'short', 
+                    year: 'numeric', 
+                    month: 'short', 
+                    day: 'numeric' 
+                });
+                document.getElementById('ticketBusType').textContent = booking.busType;
+                
+                // Generate random seats
+                const seatLetters = ['A', 'B', 'C'];
+                const seats = [];
+                for (let i = 0; i < booking.passengers; i++) {
+                    const letter = seatLetters[Math.floor(Math.random() * seatLetters.length)];
+                    const number = Math.floor(Math.random() * 10) + 1;
+                    seats.push(`${letter}${number}`);
+                }
+                document.getElementById('ticketSeats').textContent = `${booking.passengers} (${seats.join(', ')})`;
+            }
+            
+            // Download ticket as PDF
+            document.getElementById('downloadTicket').addEventListener('click', function() {
+                const ticketElement = document.getElementById('ticket');
+                
+                html2canvas(ticketElement).then(canvas => {
+                    const imgData = canvas.toDataURL('image/png');
+                    const pdf = new jsPDF('p', 'mm', 'a5');
+                    const imgProps = pdf.getImageProperties(imgData);
+                    const pdfWidth = pdf.internal.pageSize.getWidth();
+                    const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+                    
+                    pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+                    pdf.save(`AMOUR_MEZAM_Ticket_${document.getElementById('ticketRef').textContent}.pdf`);
+                });
+            });
+            
+            // View ticket
+            document.getElementById('viewTicket').addEventListener('click', function() {
+                document.getElementById('ticket').style.display = 'block';
+                window.scrollTo({
+                    top: document.getElementById('ticket').offsetTop,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Initialize date fields
+            const today = new Date();
+            const tomorrow = new Date();
+            tomorrow.setDate(today.getDate() + 1);
+            
+            document.getElementById('travelDate').valueAsDate = today;
+            document.getElementById('returnDate').valueAsDate = tomorrow;
+            
+            // Initial summary update
+            updateSummary();
+        });
+    </script>
+</body>
+</html>

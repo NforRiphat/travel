@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Management - AMOUR MEZAM</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #3498db;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--light-color);
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .tagline {
+            font-style: italic;
+            color: var(--light-color);
+            opacity: 0.8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .management-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        h1::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin: 0.5rem 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background-color: #d35400;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #219955;
+        }
+
+        .search-filter {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .search-filter input, .search-filter select {
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .table-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 0.8rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 0.3rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-confirmed {
+            background-color: rgba(39, 174, 96, 0.2);
+            color: var(--success-color);
+        }
+
+        .status-pending {
+            background-color: rgba(243, 156, 18, 0.2);
+            color: var(--warning-color);
+        }
+
+        .status-cancelled {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: var(--danger-color);
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #777;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .action-btns {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">AMOUR <span>MEZAM</span></div>
+        <div class="tagline">Booking Management System</div>
+    </header>
+
+    <div class="container">
+        <div class="management-header">
+            <h1>Booking Management</h1>
+            <button id="refreshBtn" class="btn btn-primary">Refresh Data</button>
+        </div>
+        
+        <div class="search-filter">
+            <input type="text" id="searchInput" placeholder="Search bookings...">
+            <select id="statusFilter">
+                <option value="">All Statuses</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="pending">Pending</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+            <select id="dateFilter">
+                <option value="">All Dates</option>
+                <option value="today">Today</option>
+                <option value="upcoming">Upcoming</option>
+                <option value="past">Past</option>
+            </select>
+        </div>
+        
+        <div class="table-container">
+            <table id="bookingsTable">
+                <thead>
+                    <tr>
+                        <th>Ref No.</th>
+                        <th>Passenger</th>
+                        <th>Route</th>
+                        <th>Travel Date</th>
+                        <th>Bus Type</th>
+                        <th>Seats</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Bookings will be inserted here by JavaScript -->
+                </tbody>
+            </table>
+            
+            <div id="emptyState" class="empty-state hidden">
+                <h3>No bookings found</h3>
+                <p>There are currently no bookings matching your criteria.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Edit Booking Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Booking</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form id="editForm">
+                <input type="hidden" id="editBookingId">
+                
+                <div class="form-row" style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                    <div class="form-group" style="flex: 1;">
+                        <label for="editFullName">Full Name</label>
+                        <input type="text" id="editFullName" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="editPhone">Phone</label>
+                        <input type="tel" id="editPhone" required>
+                    </div>
+                </div>
+                
+                <div class="form-row" style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                    <div class="form-group" style="flex: 1;">
+                        <label for="editDeparture">Departure</label>
+                        <select id="editDeparture" required>
+                            <option value="Bamenda">Bamenda</option>
+                            <option value="Yaounde">Yaoundé</option>
+                            <option value="Douala">Douala</option>
+                            <option value="Buea">Buea</option>
+                            <option value="Bafoussam">Bafoussam</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="editDestination">Destination</label>
+                        <select id="editDestination" required>
+                            <option value="Bamenda">Bamenda</option>
+                            <option value="Yaounde">Yaoundé</option>
+                            <option value="Douala">Douala</option>
+                            <option value="Buea">Buea</option>
+                            <option value="Bafoussam">Bafoussam</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row" style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                    <div class="form-group" style="flex: 1;">
+                        <label for="editTravelDate">Travel Date</label>
+                        <input type="date" id="editTravelDate" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="editBusType">Bus Type</label>
+                        <select id="editBusType" required>
+                            <option value="Standard">Standard</option>
+                            <option value="Premium">Premium</option>
+                            <option value="VIP">VIP</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editStatus">Status</label>
+                    <select id="editStatus" required>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="pending">Pending</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editNotes">Notes</label>
+                    <textarea id="editNotes" rows="3"></textarea>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="confirmModalTitle">Confirm Action</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div id="confirmModalContent">
+                <p>Are you sure you want to perform this action?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+                <button type="button" id="confirmActionBtn" class="btn btn-danger">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM elements
+            const bookingsTable = document.getElementById('bookingsTable');
+            const bookingsBody = bookingsTable.querySelector('tbody');
+            const emptyState = document.getElementById('emptyState');
+            const searchInput = document.getElementById('searchInput');
+            const statusFilter = document.getElementById('statusFilter');
+            const dateFilter = document.getElementById('dateFilter');
+            const refreshBtn = document.getElementById('refreshBtn');
+            
+            // Modal elements
+            const editModal = document.getElementById('editModal');
+            const confirmModal = document.getElementById('confirmModal');
+            const closeModalBtns = document.querySelectorAll('.close-modal');
+            const editForm = document.getElementById('editForm');
+            const confirmActionBtn = document.getElementById('confirmActionBtn');
+            
+            // State variables
+            let bookings = [];
+            let currentBookingId = null;
+            let currentAction = null;
+            
+            // Initialize the page
+            loadBookings();
+            setupEventListeners();
+            
+            // Load bookings from local storage
+            function loadBookings() {
+                const storedBookings = localStorage.getItem('amourMezamBookings');
+                bookings = storedBookings ? JSON.parse(storedBookings) : [];
+                renderBookings(bookings);
+            }
+            
+            // Render bookings to the table
+            function renderBookings(bookingsToRender) {
+                bookingsBody.innerHTML = '';
+                
+                if (bookingsToRender.length === 0) {
+                    emptyState.classList.remove('hidden');
+                    return;
+                }
+                
+                emptyState.classList.add('hidden');
+                
+                bookingsToRender.forEach(booking => {
+                    const row = document.createElement('tr');
+                    
+                    // Format date
+                    const travelDate = new Date(booking.travelDate);
+                    const formattedDate = travelDate.toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric'
+                    });
+                    
+                    // Determine status
+                    const status = booking.status || 'confirmed';
+                    const statusClass = `status-${status}`;
+                    const statusText = status.charAt(0).toUpperCase() + status.slice(1);
+                    
+                    // Generate random seats for demo
+                    const seatLetters = ['A', 'B', 'C'];
+                    const seats = [];
+                    for (let i = 0; i < booking.passengers; i++) {
+                        const letter = seatLetters[Math.floor(Math.random() * seatLetters.length)];
+                        const number = Math.floor(Math.random() * 10) + 1;
+                        seats.push(`${letter}${number}`);
+                    }
+                    
+                    row.innerHTML = `
+                        <td>${booking.bookingRef}</td>
+                        <td>${booking.fullName}</td>
+                        <td>${booking.departure} → ${booking.destination}</td>
+                        <td>${formattedDate}</td>
+                        <td>${booking.busType}</td>
+                        <td>${booking.passengers} (${seats.join(', ')})</td>
+                        <td>${booking.price.toLocaleString()} XAF</td>
+                        <td><span class="status ${statusClass}">${statusText}</span></td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="btn btn-primary view-btn" data-id="${booking.bookingRef}">View</button>
+                                <button class="btn btn-warning edit-btn" data-id="${booking.bookingRef}">Edit</button>
+                                <button class="btn btn-danger delete-btn" data-id="${booking.bookingRef}">Delete</button>
+                            </div>
+                        </td>
+                    `;
+                    
+                    bookingsBody.appendChild(row);
+                });
+                
+                // Add event listeners to action buttons
+                document.querySelectorAll('.view-btn').forEach(btn => {
+                    btn.addEventListener('click', handleView);
+                });
+                
+                document.querySelectorAll('.edit-btn').forEach(btn => {
+                    btn.addEventListener('click', handleEdit);
+                });
+                
+                document.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.addEventListener('click', handleDelete);
+                });
+            }
+            
+            // Filter bookings based on search and filters
+            function filterBookings() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const statusFilterValue = statusFilter.value;
+                const dateFilterValue = dateFilter.value;
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                
+                const filtered = bookings.filter(booking => {
+                    // Search filter
+                    const matchesSearch = 
+                        booking.fullName.toLowerCase().includes(searchTerm) ||
+                        booking.bookingRef.toLowerCase().includes(searchTerm) ||
+                        booking.departure.toLowerCase().includes(searchTerm) ||
+                        booking.destination.toLowerCase().includes(searchTerm);
+                    
+                    // Status filter
+                    const matchesStatus = 
+                        !statusFilterValue || 
+                        (booking.status || 'confirmed') === statusFilterValue;
+                    
+                    // Date filter
+                    const travelDate = new Date(booking.travelDate);
+                    travelDate.setHours(0, 0, 0, 0);
+                    
+                    let matchesDate = true;
+                    if (dateFilterValue === 'today') {
+                        matchesDate = travelDate.getTime() === today.getTime();
+                    } else if (dateFilterValue === 'upcoming') {
+                        matchesDate = travelDate >= today;
+                    } else if (dateFilterValue === 'past') {
+                        matchesDate = travelDate < today;
+                    }
+                    
+                    return matchesSearch && matchesStatus && matchesDate;
+                });
+                
+                renderBookings(filtered);
+            }
+            
+            // Handle view action
+            function handleView(e) {
+                const bookingId = e.target.getAttribute('data-id');
+                const booking = bookings.find(b => b.bookingRef === bookingId);
+                
+                alert(`Viewing booking ${bookingId}\n\nPassenger: ${booking.fullName}\nRoute: ${booking.departure} to ${booking.destination}\nDate: ${new Date(booking.travelDate).toLocaleDateString()}\nStatus: ${booking.status || 'confirmed'}`);
+            }
+            
+            // Handle edit action
+            function handleEdit(e) {
+                currentBookingId = e.target.getAttribute('data-id');
+                const booking = bookings.find(b => b.bookingRef === currentBookingId);
+                
+                // Populate edit form
+                document.getElementById('editBookingId').value = booking.bookingRef;
+                document.getElementById('editFullName').value = booking.fullName;
+                document.getElementById('editPhone').value = booking.phone;
+                document.getElementById('editDeparture').value = booking.departure;
+                document.getElementById('editDestination').value = booking.destination;
+                document.getElementById('editTravelDate').value = booking.travelDate.split('T')[0];
+                document.getElementById('editBusType').value = booking.busType;
+                document.getElementById('editStatus').value = booking.status || 'confirmed';
+                document.getElementById('editNotes').value = booking.notes || '';
+                
+                // Show modal
+                editModal.style.display = 'flex';
+            }
+            
+            // Handle delete action
+            function handleDelete(e) {
+                currentBookingId = e.target.getAttribute('data-id');
+                const booking = bookings.find(b => b.bookingRef === currentBookingId);
+                
+                // Set up confirmation modal
+                document.getElementById('confirmModalTitle').textContent = 'Confirm Deletion';
+                document.getElementById('confirmModalContent').innerHTML = `
+                    <p>Are you sure you want to delete the booking for <strong>${booking.fullName}</strong> (Ref: ${booking.bookingRef})?</p>
+                    <p>This action cannot be undone.</p>
+                `;
+                
+                currentAction = 'delete';
+                confirmModal.style.display = 'flex';
+            }
+            
+            // Save edited booking
+            function saveEditedBooking() {
+                const bookingIndex = bookings.findIndex(b => b.bookingRef === currentBookingId);
+                
+                if (bookingIndex !== -1) {
+                    bookings[bookingIndex] = {
+                        ...bookings[bookingIndex],
+                        fullName: document.getElementById('editFullName').value,
+                        phone: document.getElementById('editPhone').value,
+                        departure: document.getElementById('editDeparture').value,
+                        destination: document.getElementById('editDestination').value,
+                        travelDate: document.getElementById('editTravelDate').value,
+                        busType: document.getElementById('editBusType').value,
+                        status: document.getElementById('editStatus').value,
+                        notes: document.getElementById('editNotes').value,
+                        lastUpdated: new Date().toISOString()
+                    };
+                    
+                    localStorage.setItem('amourMezamBookings', JSON.stringify(bookings));
+                    loadBookings();
+                    closeModal();
+                }
+            }
+            
+            // Delete booking
+            function deleteBooking() {
+                bookings = bookings.filter(b => b.bookingRef !== currentBookingId);
+                localStorage.setItem('amourMezamBookings', JSON.stringify(bookings));
+                loadBookings();
+                closeModal();
+            }
+            
+            // Close modal
+            function closeModal() {
+                editModal.style.display = 'none';
+                confirmModal.style.display = 'none';
+                currentBookingId = null;
+                currentAction = null;
+            }
+            
+            // Confirm action
+            function confirmAction() {
+                if (currentAction === 'delete') {
+                    deleteBooking();
+                }
+            }
+            
+            // Set up event listeners
+            function setupEventListeners() {
+                // Search and filter
+                searchInput.addEventListener('input', filterBookings);
+                statusFilter.addEventListener('change', filterBookings);
+                dateFilter.addEventListener('change', filterBookings);
+                refreshBtn.addEventListener('click', loadBookings);
+                
+                // Modal
+                closeModalBtns.forEach(btn => {
+                    btn.addEventListener('click', closeModal);
+                });
+                
+                // Edit form submission
+                editForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    saveEditedBooking();
+                });
+                
+                // Confirm action
+                confirmActionBtn.addEventListener('click', confirmAction);
+                
+                // Close modal when clicking outside
+                window.addEventListener('click', function(e) {
+                    if (e.target === editModal) {
+                        closeModal();
+                    }
+                    if (e.target === confirmModal) {
+                        closeModal();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
